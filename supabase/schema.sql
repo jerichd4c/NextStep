@@ -1,0 +1,53 @@
+-- Perfiles: también son los usuarios de la sesión simulada
+create table profiles (
+  id          text primary key,                -- slug para la URL: /perfiles/ana-torres
+  name        text not null,
+  photo_url   text,
+  headline    text not null,                   -- "Desarrolladora Frontend"
+  about       text not null default '',
+  location    text,
+  skills      text[] not null default '{}',
+  experience  jsonb  not null default '[]',    -- [{role, company, start, end, description}]
+  education   jsonb  not null default '[]',    -- [{degree, institution, start, end}]
+  updated_at  timestamptz not null default now()
+);
+
+create table offers (
+  id           uuid primary key default gen_random_uuid(),
+  owner_id     text not null references profiles(id),
+  title        text not null,
+  company      text not null,
+  location     text not null,
+  modality     text not null check (modality in ('onsite', 'remote', 'hybrid')),
+  summary      text not null,
+  description  text not null,
+  requirements text[] not null default '{}',
+  status       text not null default 'open' check (status in ('open', 'withdrawn')),
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+create table applications (
+  id          uuid primary key default gen_random_uuid(),
+  offer_id    uuid not null references offers(id),
+  user_id     text not null references profiles(id),
+  message     text not null,
+  file_path   text not null,     -- ruta en Supabase Storage
+  file_name   text not null,
+  file_size   integer not null,  -- bytes
+  file_type   text not null,     -- MIME, ej. application/pdf
+  created_at  timestamptz not null default now(),
+  unique (offer_id, user_id)     -- impide postular dos veces a la misma oferta (req. 10)
+);
+
+create index on offers (status, created_at desc);
+
+-- RLS: la sesión es simulada, así que la base de datos no distingue usuarios.
+-- Los permisos (solo el dueño edita su oferta, etc.) se validan en las Server Actions.
+alter table profiles     enable row level security;
+alter table offers       enable row level security;
+alter table applications enable row level security;
+
+create policy "demo_all" on profiles     for all to anon using (true) with check (true);
+create policy "demo_all" on offers       for all to anon using (true) with check (true);
+create policy "demo_all" on applications for all to anon using (true) with check (true);
