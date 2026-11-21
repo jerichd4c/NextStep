@@ -51,3 +51,7 @@ alter table applications enable row level security;
 create policy "demo_all" on profiles     for all to anon using (true) with check (true);
 create policy "demo_all" on offers       for all to anon using (true) with check (true);
 create policy "demo_all" on applications for all to anon using (true) with check (true);
+
+-- Permisos del rol anon (los proyectos nuevos de Supabase no los dan por defecto)
+grant usage on schema public to anon;
+grant select, insert, update, delete on profiles, offers, applications to anon;
