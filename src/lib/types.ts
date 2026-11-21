@@ -10,8 +10,8 @@ export const MODALITY_LABELS: Record<Modality, string> = {
 export interface Experience {
   role: string;
   company: string;
-  start: string;       // "2023-02"
-  end: string | null;  // null = actualidad
+  start: string; // "2023-02"
+  end: string | null; // null = actualidad
   description: string;
 }
 
