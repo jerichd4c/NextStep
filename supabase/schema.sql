@@ -55,3 +55,28 @@ alter table applications enable row level security;
 create policy "demo_all" on profiles     for all to anon using (true) with check (true);
 create policy "demo_all" on offers       for all to anon using (true) with check (true);
 create policy "demo_all" on applications for all to anon using (true) with check (true);
+
+-- Bucket privado para los archivos de las postulaciones (requisito 9)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'attachments',
+  'attachments',
+  false,                                   -- privado: sin enlaces públicos
+  2097152,                                 -- 2 MB en bytes
+  array[
+    'application/pdf',
+    'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+  ]
+)
+on conflict (id) do nothing;
+
+-- Igual que con las tablas: la sesión es simulada, así que se permite al rol anon
+-- y los permisos reales (solo el dueño abre su archivo) se validan en el servidor.
+create policy "demo_attachments_insert" on storage.objects
+  for insert to anon with check (bucket_id = 'attachments');
+
+create policy "demo_attachments_select" on storage.objects
+  for select to anon using (bucket_id = 'attachments');
+
+create policy "demo_attachments_delete" on storage.objects
+  for delete to anon using (bucket_id = 'attachments');

@@ -61,3 +61,8 @@ export interface Application {
   file_type: string;
   created_at: string;
 }
+
+/** Postulación con los datos de su oferta (para "Mis postulaciones"). */
+export interface ApplicationWithOffer extends Application {
+  offer: Pick<Offer, "id" | "title" | "company" | "location" | "status">;
+}
