@@ -127,7 +127,11 @@ Hecho (base del proyecto):
 - Layout, navegación, kit de componentes y páginas de error y 404
 - Listado de perfiles (`/perfiles`)
 
-Pendiente: módulo **Postulaciones** (requisitos 8, 9 y 10).
+Módulo **Postulaciones**:
+
+- Postulación con mensaje y archivo adjunto en `/ofertas/[id]/postular` (requisito 8)
+- Adjuntos: agregar, cambiar, quitar, validar tipo y tamaño, y abrir después (requisito 9)
+- Mis postulaciones en `/postulaciones`, sin duplicados (requisito 10)
 
 ### Jesús Quintero (JesusQG)
 
@@ -160,9 +164,9 @@ Cada quien aplica en su módulo los requisitos transversales: formularios valida
 | 5   | Búsqueda y filtros           | Gianpaolo   | Pendiente |
 | 6   | Detalle de oferta            | Gianpaolo   | Pendiente |
 | 7   | Publicación de ofertas       | Gianpaolo   | Pendiente |
-| 8   | Postulación                  | Sebastián   | Pendiente |
-| 9   | Archivos adjuntos            | Sebastián   | Pendiente |
-| 10  | Mis postulaciones            | Sebastián   | Pendiente |
+| 8   | Postulación                  | Sebastián   | Hecho     |
+| 9   | Archivos adjuntos            | Sebastián   | Hecho     |
+| 10  | Mis postulaciones            | Sebastián   | Hecho     |
 | 11  | Formularios validados        | Todos       | En curso  |
 | 12  | Navegación                   | Todos       | En curso  |
 | 13  | SSR funcional                | Todos       | En curso  |
