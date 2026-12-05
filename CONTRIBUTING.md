@@ -109,7 +109,7 @@ Estas son las funciones que un módulo usa de otro. Si necesitas cambiar un cont
 
 - Si no hay sesión: el botón lleva a `/login?next=/ofertas/<id>`.
 - Si la oferta está retirada o el usuario es el dueño: no se muestra.
-- Cuando exista `hasApplied`: si ya se postuló, se muestra "Ya te postulaste" en vez del botón.
+- Con `hasApplied(user.id, offer.id)`: si ya se postuló, se muestra "Ya te postulaste" en vez del botón.
 
 ## Estructura de carpetas
 
