@@ -10,8 +10,15 @@ export type OfferFilters = {
 };
 
 /** Ofertas abiertas que coinciden con los filtros, las más recientes primero. */
-export async function listOffers({ location, modality }: OfferFilters = {}): Promise<Offer[]> {
+export async function listOffers({ q, location, modality }: OfferFilters = {}): Promise<Offer[]> {
   let query = supabase.from("offers").select("*").eq("status", "open");
+
+  // Búsqueda por texto en título, empresa y resumen (sin distinguir mayúsculas).
+  // Se quitan los caracteres que tienen significado en el filtro de Supabase.
+  const text = q?.replace(/[,()%*\\]/g, " ").trim();
+  if (text) {
+    query = query.or(`title.ilike.%${text}%,company.ilike.%${text}%,summary.ilike.%${text}%`);
+  }
   if (location) query = query.eq("location", location);
   if (modality) query = query.eq("modality", modality);
 
