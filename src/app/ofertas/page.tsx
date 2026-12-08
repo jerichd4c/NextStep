@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { listOffers } from "@/lib/data/offers";
+import { OfferCard } from "./_components/OfferCard";
 
 export const metadata: Metadata = { title: "Ofertas" };
 
@@ -12,9 +13,11 @@ export default async function OffersPage() {
     <section className="flex flex-col gap-6">
       <h1 className="text-3xl font-bold">Ofertas</h1>
 
-      <ul className="flex flex-col gap-4">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {offers.map((offer) => (
-          <li key={offer.id}>{offer.title}</li>
+          <li key={offer.id}>
+            <OfferCard offer={offer} />
+          </li>
         ))}
       </ul>
     </section>
