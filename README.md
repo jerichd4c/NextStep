@@ -160,7 +160,7 @@ Cada quien aplica en su módulo los requisitos transversales: formularios valida
 | 1   | Inicio y cierre de sesión    | Sebastián   | Hecho     |
 | 2   | Perfil profesional           | Jesús       | Pendiente |
 | 3   | Edición del perfil           | Jesús       | Pendiente |
-| 4   | Listado de ofertas           | Gianpaolo   | Pendiente |
+| 4   | Listado de ofertas           | Gianpaolo   | Hecho     |
 | 5   | Búsqueda y filtros           | Gianpaolo   | Pendiente |
 | 6   | Detalle de oferta            | Gianpaolo   | Pendiente |
 | 7   | Publicación de ofertas       | Gianpaolo   | Pendiente |
