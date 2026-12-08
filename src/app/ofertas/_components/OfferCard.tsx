@@ -1,13 +1,17 @@
+import Link from "next/link";
 import { MODALITY_LABELS, type Offer } from "@/lib/types";
 
 type OfferCardProps = {
-  offer: Pick<Offer, "title" | "company" | "location" | "modality" | "summary">;
+  offer: Pick<Offer, "id" | "title" | "company" | "location" | "modality" | "summary">;
 };
 
-/** Tarjeta del listado: título, empresa, ubicación, modalidad y resumen. */
+/** Tarjeta del listado: título, empresa, ubicación, modalidad y resumen. Enlaza al detalle. */
 export function OfferCard({ offer }: OfferCardProps) {
   return (
-    <article className="flex h-full flex-col gap-2 rounded-lg border border-border p-4">
+    <Link
+      href={`/ofertas/${offer.id}`}
+      className="flex h-full flex-col gap-2 rounded-lg border border-border p-4 hover:border-primary"
+    >
       <h2 className="text-lg font-semibold">{offer.title}</h2>
       <p className="font-medium">{offer.company}</p>
       <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -18,6 +22,6 @@ export function OfferCard({ offer }: OfferCardProps) {
         </span>
       </p>
       <p className="text-sm">{offer.summary}</p>
-    </article>
+    </Link>
   );
 }
