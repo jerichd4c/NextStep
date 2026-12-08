@@ -5,6 +5,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/Button";
 import { getProfile } from "@/lib/data/profiles";
 import { getCurrentUser } from "@/lib/session";
+import { ProfileSections } from "./_components/ProfileSections";
 
 // Genera el título de la pestaña con el nombre del perfil
 export async function generateMetadata({ params }: PageProps<"/perfiles/[id]">): Promise<Metadata> {
@@ -56,6 +57,8 @@ export default async function ProfilePage({ params }: PageProps<"/perfiles/[id]"
           <p className="mt-3 text-sm text-muted">Sin presentación registrada.</p>
         )}
       </section>
+
+      <ProfileSections profile={profile} />
     </article>
   );
 }
