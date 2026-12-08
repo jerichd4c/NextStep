@@ -1,14 +1,21 @@
 import "server-only";
 import { supabase } from "@/lib/supabase/server";
-import type { Offer } from "@/lib/types";
+import type { Modality, Offer } from "@/lib/types";
 
-/** Ofertas abiertas, las más recientes primero. */
-export async function listOffers(): Promise<Offer[]> {
-  const { data, error } = await supabase
-    .from("offers")
-    .select("*")
-    .eq("status", "open")
-    .order("created_at", { ascending: false });
+/** Filtros del listado; vienen de la URL (/ofertas?q=…&location=…&modality=…). */
+export type OfferFilters = {
+  q?: string;
+  location?: string;
+  modality?: Modality;
+};
+
+/** Ofertas abiertas que coinciden con los filtros, las más recientes primero. */
+export async function listOffers({ location, modality }: OfferFilters = {}): Promise<Offer[]> {
+  let query = supabase.from("offers").select("*").eq("status", "open");
+  if (location) query = query.eq("location", location);
+  if (modality) query = query.eq("modality", modality);
+
+  const { data, error } = await query.order("created_at", { ascending: false });
   if (error) throw new Error(`No se pudieron cargar las ofertas: ${error.message}`);
   return data;
 }
