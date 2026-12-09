@@ -32,15 +32,28 @@ export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: O
         <input key={name} type="hidden" name={name} value={value} />
       ))}
 
-      <TextField label="Título del puesto" name="title" required defaultValue={values.title} />
+      <TextField
+        label="Título del puesto"
+        name="title"
+        required
+        defaultValue={values.title}
+        error={state.fieldErrors?.title}
+      />
       <TextField
         label="Empresa o responsable"
         name="company"
         required
         defaultValue={values.company}
+        error={state.fieldErrors?.company}
       />
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField label="Ubicación" name="location" required defaultValue={values.location} />
+        <TextField
+          label="Ubicación"
+          name="location"
+          required
+          defaultValue={values.location}
+          error={state.fieldErrors?.location}
+        />
         <SelectField
           // key: al cambiar, el select se vuelve a crear con el valor elegido (ver LoginForm)
           key={values.modality}
@@ -50,6 +63,7 @@ export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: O
           placeholder="Elige una modalidad"
           options={modalityOptions}
           defaultValue={values.modality ?? ""}
+          error={state.fieldErrors?.modality}
         />
       </div>
       <TextField
@@ -59,6 +73,7 @@ export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: O
         maxLength={160}
         hint="Una línea que se muestra en el listado de ofertas (20 a 160 caracteres)."
         defaultValue={values.summary}
+        error={state.fieldErrors?.summary}
       />
       <TextAreaField
         label="Descripción"
@@ -66,6 +81,7 @@ export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: O
         required
         rows={6}
         defaultValue={values.description}
+        error={state.fieldErrors?.description}
       />
       <TextAreaField
         label="Requisitos"
@@ -74,6 +90,7 @@ export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: O
         rows={5}
         hint="Escribe un requisito por línea."
         defaultValue={values.requirements}
+        error={state.fieldErrors?.requirements}
       />
 
       <Button type="submit" pending={pending} className="self-start">
