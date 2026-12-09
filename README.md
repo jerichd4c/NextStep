@@ -158,7 +158,7 @@ Cada quien aplica en su módulo los requisitos transversales: formularios valida
 | #   | Requisito                    | Responsable | Estado    |
 | --- | ---------------------------- | ----------- | --------- |
 | 1   | Inicio y cierre de sesión    | Sebastián   | Hecho     |
-| 2   | Perfil profesional           | Jesús       | Pendiente |
+| 2   | Perfil profesional           | Jesús       | Hecho     |
 | 3   | Edición del perfil           | Jesús       | Pendiente |
 | 4   | Listado de ofertas           | Gianpaolo   | Hecho     |
 | 5   | Búsqueda y filtros           | Gianpaolo   | Pendiente |
