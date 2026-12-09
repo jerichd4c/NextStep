@@ -4,7 +4,9 @@ import { Avatar } from "@/components/ui/Avatar";
 import { getOffer } from "@/lib/data/offers";
 import { getProfile } from "@/lib/data/profiles";
 import { formatDate } from "@/lib/format";
+import { getCurrentUser } from "@/lib/session";
 import { MODALITY_LABELS } from "@/lib/types";
+import { ApplyAction } from "./_components/ApplyAction";
 
 export const metadata: Metadata = { title: "Oferta" };
 
@@ -14,7 +16,7 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
   const { id } = await params;
   const offer = await getOffer(id);
   if (!offer) return null;
-  const owner = await getProfile(offer.owner_id);
+  const [owner, user] = await Promise.all([getProfile(offer.owner_id), getCurrentUser()]);
 
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -36,6 +38,7 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
             Publicada el <time dateTime={offer.created_at}>{formatDate(offer.created_at)}</time>
           </span>
         </p>
+        <ApplyAction offer={offer} user={user} />
       </header>
 
       <section aria-labelledby="offer-description" className="flex flex-col gap-2">
