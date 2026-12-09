@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Alert } from "@/components/ui/Alert";
 import { Avatar } from "@/components/ui/Avatar";
 import { getOffer } from "@/lib/data/offers";
@@ -9,14 +10,18 @@ import { getCurrentUser } from "@/lib/session";
 import { MODALITY_LABELS } from "@/lib/types";
 import { ApplyAction } from "./_components/ApplyAction";
 
-export const metadata: Metadata = { title: "Oferta" };
+export async function generateMetadata({ params }: PageProps<"/ofertas/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const offer = await getOffer(id);
+  return { title: offer?.title ?? "Oferta no encontrada" };
+}
 
 // SSR por solicitud: getOffer lee de Supabase sin caché, así que el HTML que envía
 // el servidor ya trae el título y la descripción de la oferta (requisito 13).
 export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) {
   const { id } = await params;
   const offer = await getOffer(id);
-  if (!offer) return null;
+  if (!offer) notFound(); // muestra not-found.tsx
   const [owner, user] = await Promise.all([getProfile(offer.owner_id), getCurrentUser()]);
 
   return (
