@@ -155,22 +155,22 @@ Cada quien aplica en su módulo los requisitos transversales: formularios valida
 
 ## Estado de los requisitos
 
-| #   | Requisito                    | Responsable | Estado   |
-| --- | ---------------------------- | ----------- | -------- |
-| 1   | Inicio y cierre de sesión    | Sebastián   | Hecho    |
-| 2   | Perfil profesional           | Jesús       | Hecho    |
-| 3   | Edición del perfil           | Jesús       | Hecho    |
-| 4   | Listado de ofertas           | Gianpaolo   | Hecho    |
-| 5   | Búsqueda y filtros           | Gianpaolo   | Hecho    |
-| 6   | Detalle de oferta            | Gianpaolo   | Hecho    |
-| 7   | Publicación de ofertas       | Gianpaolo   | Hecho    |
-| 8   | Postulación                  | Sebastián   | Hecho    |
-| 9   | Archivos adjuntos            | Sebastián   | Hecho    |
-| 10  | Mis postulaciones            | Sebastián   | Hecho    |
-| 11  | Formularios validados        | Todos       | Hecho    |
-| 12  | Navegación                   | Todos       | Hecho    |
-| 13  | SSR funcional                | Todos       | Hecho    |
-| 14  | Estados de interfaz          | Todos       | Hecho    |
-| 15  | Diseño adaptable y accesible | Todos       | En curso |
+| #   | Requisito                    | Responsable | Estado |
+| --- | ---------------------------- | ----------- | ------ |
+| 1   | Inicio y cierre de sesión    | Sebastián   | Hecho  |
+| 2   | Perfil profesional           | Jesús       | Hecho  |
+| 3   | Edición del perfil           | Jesús       | Hecho  |
+| 4   | Listado de ofertas           | Gianpaolo   | Hecho  |
+| 5   | Búsqueda y filtros           | Gianpaolo   | Hecho  |
+| 6   | Detalle de oferta            | Gianpaolo   | Hecho  |
+| 7   | Publicación de ofertas       | Gianpaolo   | Hecho  |
+| 8   | Postulación                  | Sebastián   | Hecho  |
+| 9   | Archivos adjuntos            | Sebastián   | Hecho  |
+| 10  | Mis postulaciones            | Sebastián   | Hecho  |
+| 11  | Formularios validados        | Todos       | Hecho  |
+| 12  | Navegación                   | Todos       | Hecho  |
+| 13  | SSR funcional                | Todos       | Hecho  |
+| 14  | Estados de interfaz          | Todos       | Hecho  |
+| 15  | Diseño adaptable y accesible | Todos       | Hecho  |
 
 Cada requisito tiene su issue en GitHub. Al terminar uno, actualiza esta tabla en el mismo Pull Request.
