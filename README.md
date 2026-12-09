@@ -167,10 +167,10 @@ Cada quien aplica en su módulo los requisitos transversales: formularios valida
 | 8   | Postulación                  | Sebastián   | Hecho    |
 | 9   | Archivos adjuntos            | Sebastián   | Hecho    |
 | 10  | Mis postulaciones            | Sebastián   | Hecho    |
-| 11  | Formularios validados        | Todos       | En curso |
-| 12  | Navegación                   | Todos       | En curso |
-| 13  | SSR funcional                | Todos       | En curso |
-| 14  | Estados de interfaz          | Todos       | En curso |
+| 11  | Formularios validados        | Todos       | Hecho    |
+| 12  | Navegación                   | Todos       | Hecho    |
+| 13  | SSR funcional                | Todos       | Hecho    |
+| 14  | Estados de interfaz          | Todos       | Hecho    |
 | 15  | Diseño adaptable y accesible | Todos       | En curso |
 
 Cada requisito tiene su issue en GitHub. Al terminar uno, actualiza esta tabla en el mismo Pull Request.
