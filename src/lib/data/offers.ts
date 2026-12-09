@@ -27,6 +27,13 @@ export async function listOffers({ q, location, modality }: OfferFilters = {}): 
   return data;
 }
 
+/** Ubicaciones de las ofertas abiertas, sin repetir y en orden alfabético (para el filtro). */
+export async function listOfferLocations(): Promise<string[]> {
+  const { data, error } = await supabase.from("offers").select("location").eq("status", "open");
+  if (error) throw new Error(`No se pudieron cargar las ubicaciones: ${error.message}`);
+  return [...new Set(data.map((offer) => offer.location))].sort((a, b) => a.localeCompare(b, "es"));
+}
+
 export async function getOffer(id: string): Promise<Offer | null> {
   const { data, error } = await supabase.from("offers").select("*").eq("id", id).maybeSingle();
   if (error) {

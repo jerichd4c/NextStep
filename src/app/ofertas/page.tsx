@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { listOffers, type OfferFilters } from "@/lib/data/offers";
+import { listOfferLocations, listOffers, type OfferFilters } from "@/lib/data/offers";
 import { MODALITY_LABELS, type Modality } from "@/lib/types";
 import { OfferCard } from "./_components/OfferCard";
+import { OfferFiltersForm } from "./_components/OfferFiltersForm";
 
 export const metadata: Metadata = { title: "Ofertas" };
 
@@ -10,11 +11,13 @@ export const metadata: Metadata = { title: "Ofertas" };
 // se genera en el servidor en cada visita. loading.tsx cubre el estado de carga.
 export default async function OffersPage({ searchParams }: PageProps<"/ofertas">) {
   const filters = parseFilters(await searchParams);
-  const offers = await listOffers(filters);
+  const [offers, locations] = await Promise.all([listOffers(filters), listOfferLocations()]);
 
   return (
     <section className="flex flex-col gap-6">
       <h1 className="text-3xl font-bold">Ofertas</h1>
+
+      <OfferFiltersForm filters={filters} locations={locations} />
 
       {offers.length === 0 ? (
         <EmptyState
