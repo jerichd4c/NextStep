@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { listOffers } from "@/lib/data/offers";
+import { listOffers, type OfferFilters } from "@/lib/data/offers";
+import { MODALITY_LABELS, type Modality } from "@/lib/types";
 import { OfferCard } from "./_components/OfferCard";
 
 export const metadata: Metadata = { title: "Ofertas" };
 
 // SSR por solicitud: listOffers lee de Supabase sin caché, así que el HTML
 // se genera en el servidor en cada visita. loading.tsx cubre el estado de carga.
-export default async function OffersPage() {
-  const offers = await listOffers();
+export default async function OffersPage({ searchParams }: PageProps<"/ofertas">) {
+  const filters = parseFilters(await searchParams);
+  const offers = await listOffers(filters);
 
   return (
     <section className="flex flex-col gap-6">
@@ -30,4 +32,27 @@ export default async function OffersPage() {
       )}
     </section>
   );
+}
+
+type SearchParams = Awaited<PageProps<"/ofertas">["searchParams"]>;
+
+// Los filtros vienen en la URL (/ofertas?q=react&modality=remote), así el listado
+// filtrado también se genera en el servidor y la URL se puede compartir.
+function parseFilters(params: SearchParams): OfferFilters {
+  const q = firstValue(params.q);
+  const location = firstValue(params.location);
+  const modality = firstValue(params.modality);
+  return {
+    q: q || undefined,
+    location: location || undefined,
+    modality: isModality(modality) ? modality : undefined,
+  };
+}
+
+function firstValue(value: string | string[] | undefined): string {
+  return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
+}
+
+function isModality(value: string): value is Modality {
+  return Object.hasOwn(MODALITY_LABELS, value);
 }
