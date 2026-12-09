@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getOffer } from "@/lib/data/offers";
+import { formatDate } from "@/lib/format";
+import { MODALITY_LABELS } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Oferta" };
 
@@ -17,7 +19,21 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
         ← Volver a las ofertas
       </Link>
 
-      <h1 className="text-3xl font-bold">{offer.title}</h1>
+      <header className="flex flex-col gap-3">
+        <h1 className="text-3xl font-bold">{offer.title}</h1>
+        <p className="text-lg font-medium">{offer.company}</p>
+        <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span>{offer.location}</span>
+          <span aria-hidden="true">·</span>
+          <span className="rounded-full border border-border px-2 py-0.5">
+            {MODALITY_LABELS[offer.modality]}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Publicada el <time dateTime={offer.created_at}>{formatDate(offer.created_at)}</time>
+          </span>
+        </p>
+      </header>
 
       <section aria-labelledby="offer-description" className="flex flex-col gap-2">
         <h2 id="offer-description" className="text-xl font-semibold">
@@ -25,6 +41,19 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
         </h2>
         <p className="whitespace-pre-line">{offer.description}</p>
       </section>
+
+      {offer.requirements.length > 0 && (
+        <section aria-labelledby="offer-requirements" className="flex flex-col gap-2">
+          <h2 id="offer-requirements" className="text-xl font-semibold">
+            Requisitos
+          </h2>
+          <ul className="list-disc space-y-1 pl-5">
+            {offer.requirements.map((requirement) => (
+              <li key={requirement}>{requirement}</li>
+            ))}
+          </ul>
+        </section>
+      )}
     </article>
   );
 }
