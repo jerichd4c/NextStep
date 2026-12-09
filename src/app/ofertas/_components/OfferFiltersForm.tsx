@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { SelectField, TextField } from "@/components/ui/Field";
 import type { OfferFilters } from "@/lib/data/offers";
 import { MODALITY_LABELS } from "@/lib/types";
@@ -15,6 +15,8 @@ const modalityOptions = Object.entries(MODALITY_LABELS).map(([value, label]) => 
  * y la página vuelve a generarse en el servidor. Funciona incluso sin JavaScript.
  */
 export function OfferFiltersForm({ filters, locations }: OfferFiltersFormProps) {
+  const hasFilters = Boolean(filters.q || filters.location || filters.modality);
+
   return (
     <form
       method="get"
@@ -44,7 +46,14 @@ export function OfferFiltersForm({ filters, locations }: OfferFiltersFormProps) 
         options={modalityOptions}
         defaultValue={filters.modality ?? ""}
       />
-      <Button type="submit">Buscar</Button>
+      <div className="flex flex-wrap gap-2">
+        <Button type="submit">Buscar</Button>
+        {hasFilters && (
+          <ButtonLink href="/ofertas" variant="secondary">
+            Limpiar filtros
+          </ButtonLink>
+        )}
+      </div>
     </form>
   );
 }
