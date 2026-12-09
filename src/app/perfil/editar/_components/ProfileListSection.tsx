@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/Field";
 
@@ -64,6 +64,40 @@ export function ProfileListSection<T>({
 }: ProfileListSectionProps<T>) {
   const headingId = `${name}-section-heading`;
   const serialized = JSON.stringify(rows.map((row) => row.value));
+  const addRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  // Qué enfocar después de agregar o quitar: "added" (la fila nueva) o el índice quitado.
+  const pendingFocus = useRef<"added" | number | null>(null);
+
+  // El botón pulsado desaparece o la fila nueva queda abajo: se mueve el foco para que
+  // quien usa teclado no vuelva al inicio de la página.
+  useEffect(() => {
+    const target = pendingFocus.current;
+    if (target === null) return;
+    pendingFocus.current = null;
+
+    if (target === "added") {
+      listRef.current
+        ?.querySelector<HTMLElement>("li:last-child input, li:last-child textarea")
+        ?.focus();
+      return;
+    }
+    // Tras quitar: el "Quitar" de la fila que ocupa su lugar (o de la anterior si era la
+    // última); si la lista quedó vacía, el botón de agregar.
+    const removeButtons = listRef.current?.querySelectorAll<HTMLButtonElement>("[data-remove]");
+    if (!removeButtons?.length) addRef.current?.focus();
+    else removeButtons[Math.min(target, removeButtons.length - 1)].focus();
+  }, [rows.length]);
+
+  function handleAdd() {
+    pendingFocus.current = "added";
+    onAdd();
+  }
+
+  function handleRemove(index: number) {
+    pendingFocus.current = index;
+    onRemove(index);
+  }
 
   return (
     <section
@@ -74,7 +108,7 @@ export function ProfileListSection<T>({
         <h2 id={headingId} className="text-lg font-semibold">
           {title}
         </h2>
-        <Button variant="secondary" onClick={onAdd}>
+        <Button ref={addRef} variant="secondary" onClick={handleAdd}>
           {addLabel}
         </Button>
       </div>
@@ -87,7 +121,7 @@ export function ProfileListSection<T>({
           {emptyText}
         </p>
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul ref={listRef} className="flex flex-col gap-4">
           {rows.map((row, index) => (
             <li
               key={row.uid}
@@ -99,7 +133,8 @@ export function ProfileListSection<T>({
                 </span>
                 <Button
                   variant="ghost"
-                  onClick={() => onRemove(index)}
+                  data-remove
+                  onClick={() => handleRemove(index)}
                   aria-label={`Quitar ${itemLabel.toLowerCase()} ${index + 1}`}
                 >
                   Quitar

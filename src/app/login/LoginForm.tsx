@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFocusFirstError } from "@/components/ui/useFocusFirstError";
 import { signIn } from "@/lib/session-actions";
 import { initialFormState } from "@/lib/validation/form";
 import { Alert } from "@/components/ui/Alert";
@@ -17,9 +18,10 @@ type LoginFormProps = {
 // se muestren igual, junto a su campo (requisito 11).
 export function LoginForm({ users, next }: LoginFormProps) {
   const [state, formAction, pending] = useActionState(signIn, initialFormState);
+  const formRef = useFocusFirstError(state);
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-4">
+    <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-4">
       {state.status === "error" && state.message && <Alert variant="error">{state.message}</Alert>}
 
       <input type="hidden" name="next" value={next} />
