@@ -21,6 +21,12 @@ export default async function OffersPage({ searchParams }: PageProps<"/ofertas">
 
       <OfferFiltersForm filters={filters} locations={locations} />
 
+      {offers.length > 0 && (
+        <p role="status" className="text-sm text-muted">
+          {resultsLabel(offers.length, hasFilters)}
+        </p>
+      )}
+
       {offers.length === 0 && hasFilters ? (
         <EmptyState
           title="No hay ofertas que coincidan con tu búsqueda"
@@ -70,4 +76,17 @@ function firstValue(value: string | string[] | undefined): string {
 
 function isModality(value: string): value is Modality {
   return Object.hasOwn(MODALITY_LABELS, value);
+}
+
+// "1 oferta disponible", "3 ofertas encontradas"…
+function resultsLabel(count: number, hasFilters: boolean): string {
+  const noun = count === 1 ? "oferta" : "ofertas";
+  const verb = hasFilters
+    ? count === 1
+      ? "encontrada"
+      : "encontradas"
+    : count === 1
+      ? "disponible"
+      : "disponibles";
+  return `${count} ${noun} ${verb}`;
 }
