@@ -44,3 +44,49 @@ export async function getOffer(id: string): Promise<Offer | null> {
   }
   return data;
 }
+
+/** Datos que se escriben al crear o editar una oferta (el resto lo pone la base de datos). */
+export type OfferInput = Pick<
+  Offer,
+  "title" | "company" | "location" | "modality" | "summary" | "description" | "requirements"
+>;
+
+/** Ofertas publicadas por un usuario (abiertas y retiradas), las más recientes primero. */
+export async function listOffersByOwner(ownerId: string): Promise<Offer[]> {
+  const { data, error } = await supabase
+    .from("offers")
+    .select("*")
+    .eq("owner_id", ownerId)
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(`No se pudieron cargar tus ofertas: ${error.message}`);
+  return data;
+}
+
+/** Crea la oferta y devuelve su id. */
+export async function createOffer(ownerId: string, input: OfferInput): Promise<string> {
+  const { data, error } = await supabase
+    .from("offers")
+    .insert({ ...input, owner_id: ownerId })
+    .select("id")
+    .single();
+  if (error) throw new Error(`No se pudo publicar la oferta: ${error.message}`);
+  return data.id;
+}
+
+/** Actualiza los datos de la oferta. */
+export async function updateOffer(id: string, input: OfferInput): Promise<void> {
+  const { error } = await supabase
+    .from("offers")
+    .update({ ...input, updated_at: new Date().toISOString() })
+    .eq("id", id);
+  if (error) throw new Error(`No se pudo actualizar la oferta: ${error.message}`);
+}
+
+/** Retira la oferta: cambia status a "withdrawn" (nunca se borra la fila). */
+export async function withdrawOffer(id: string): Promise<void> {
+  const { error } = await supabase
+    .from("offers")
+    .update({ status: "withdrawn", updated_at: new Date().toISOString() })
+    .eq("id", id);
+  if (error) throw new Error(`No se pudo retirar la oferta: ${error.message}`);
+}
