@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Alert } from "@/components/ui/Alert";
 import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/Button";
 import { getProfile } from "@/lib/data/profiles";
@@ -15,8 +16,9 @@ export async function generateMetadata({ params }: PageProps<"/perfiles/[id]">):
 }
 
 // Renderiza el perfil profesional público en el servidor en cada solicitud
-export default async function ProfilePage({ params }: PageProps<"/perfiles/[id]">) {
+export default async function ProfilePage({ params, searchParams }: PageProps<"/perfiles/[id]">) {
   const { id } = await params;
+  const { editado } = await searchParams;
   const [profile, currentUser] = await Promise.all([getProfile(id), getCurrentUser()]);
   if (!profile) notFound();
 
@@ -27,6 +29,10 @@ export default async function ProfilePage({ params }: PageProps<"/perfiles/[id]"
       <Link href="/perfiles" className="self-start text-sm text-primary hover:underline">
         ← Volver a perfiles
       </Link>
+
+      {editado === "1" && isOwner && (
+        <Alert variant="success">Los cambios de tu perfil se guardaron.</Alert>
+      )}
 
       <header className="flex flex-col gap-4 rounded-lg border border-border bg-white p-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-4">
