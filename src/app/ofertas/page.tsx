@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { listOfferLocations, listOffers, type OfferFilters } from "@/lib/data/offers";
 import { MODALITY_LABELS, type Modality } from "@/lib/types";
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: "Ofertas" };
 // se genera en el servidor en cada visita. loading.tsx cubre el estado de carga.
 export default async function OffersPage({ searchParams }: PageProps<"/ofertas">) {
   const filters = parseFilters(await searchParams);
+  const hasFilters = Boolean(filters.q || filters.location || filters.modality);
   const [offers, locations] = await Promise.all([listOffers(filters), listOfferLocations()]);
 
   return (
@@ -19,7 +21,17 @@ export default async function OffersPage({ searchParams }: PageProps<"/ofertas">
 
       <OfferFiltersForm filters={filters} locations={locations} />
 
-      {offers.length === 0 ? (
+      {offers.length === 0 && hasFilters ? (
+        <EmptyState
+          title="No hay ofertas que coincidan con tu búsqueda"
+          description="Prueba con otras palabras o quita algún filtro."
+          action={
+            <ButtonLink href="/ofertas" variant="secondary">
+              Ver todas las ofertas
+            </ButtonLink>
+          }
+        />
+      ) : offers.length === 0 ? (
         <EmptyState
           title="Todavía no hay ofertas"
           description="Cuando alguien publique una oferta de empleo aparecerá aquí."
