@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Alert } from "@/components/ui/Alert";
 import { Avatar } from "@/components/ui/Avatar";
 import { getOffer } from "@/lib/data/offers";
 import { getProfile } from "@/lib/data/profiles";
@@ -38,7 +39,13 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
             Publicada el <time dateTime={offer.created_at}>{formatDate(offer.created_at)}</time>
           </span>
         </p>
-        <ApplyAction offer={offer} user={user} />
+        {offer.status === "withdrawn" ? (
+          <Alert variant="info" title="Oferta retirada">
+            Esta oferta ya no recibe postulaciones.
+          </Alert>
+        ) : (
+          <ApplyAction offer={offer} user={user} />
+        )}
       </header>
 
       <section aria-labelledby="offer-description" className="flex flex-col gap-2">
