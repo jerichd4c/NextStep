@@ -162,7 +162,7 @@ Cada quien aplica en su módulo los requisitos transversales: formularios valida
 | 3   | Edición del perfil           | Jesús       | Pendiente |
 | 4   | Listado de ofertas           | Gianpaolo   | Hecho     |
 | 5   | Búsqueda y filtros           | Gianpaolo   | Hecho     |
-| 6   | Detalle de oferta            | Gianpaolo   | Pendiente |
+| 6   | Detalle de oferta            | Gianpaolo   | Hecho     |
 | 7   | Publicación de ofertas       | Gianpaolo   | Pendiente |
 | 8   | Postulación                  | Sebastián   | Hecho     |
 | 9   | Archivos adjuntos            | Sebastián   | Hecho     |
