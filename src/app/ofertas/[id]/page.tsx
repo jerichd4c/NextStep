@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
 import { MODALITY_LABELS } from "@/lib/types";
 import { ApplyAction } from "./_components/ApplyAction";
+import { WithdrawOfferButton } from "./_components/WithdrawOfferButton";
 
 export async function generateMetadata({ params }: PageProps<"/ofertas/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/ofertas/[id]">): 
 // el servidor ya trae el título y la descripción de la oferta (requisito 13).
 export default async function OfferPage({ params, searchParams }: PageProps<"/ofertas/[id]">) {
   const { id } = await params;
-  const { editada } = await searchParams;
+  const { editada, retirada } = await searchParams;
   const offer = await getOffer(id);
   if (!offer) notFound(); // muestra not-found.tsx
   const [owner, user] = await Promise.all([getProfile(offer.owner_id), getCurrentUser()]);
@@ -34,6 +35,10 @@ export default async function OfferPage({ params, searchParams }: PageProps<"/of
 
       {editada && user?.id === offer.owner_id && (
         <Alert variant="success">Los cambios de la oferta se guardaron.</Alert>
+      )}
+
+      {retirada && user?.id === offer.owner_id && offer.status === "withdrawn" && (
+        <Alert variant="success">La oferta se retiró y ya no aparece en el listado.</Alert>
       )}
 
       <header className="flex flex-col gap-3">
@@ -62,6 +67,7 @@ export default async function OfferPage({ params, searchParams }: PageProps<"/of
             <ButtonLink href={`/ofertas/${offer.id}/editar`} variant="secondary">
               Editar oferta
             </ButtonLink>
+            <WithdrawOfferButton offerId={offer.id} />
           </div>
         )}
       </header>
