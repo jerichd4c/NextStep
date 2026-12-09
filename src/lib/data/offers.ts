@@ -1,16 +1,37 @@
 import "server-only";
 import { supabase } from "@/lib/supabase/server";
-import type { Offer } from "@/lib/types";
+import type { Modality, Offer } from "@/lib/types";
 
-/** Ofertas abiertas, las más recientes primero. */
-export async function listOffers(): Promise<Offer[]> {
-  const { data, error } = await supabase
-    .from("offers")
-    .select("*")
-    .eq("status", "open")
-    .order("created_at", { ascending: false });
+/** Filtros del listado; vienen de la URL (/ofertas?q=…&location=…&modality=…). */
+export type OfferFilters = {
+  q?: string;
+  location?: string;
+  modality?: Modality;
+};
+
+/** Ofertas abiertas que coinciden con los filtros, las más recientes primero. */
+export async function listOffers({ q, location, modality }: OfferFilters = {}): Promise<Offer[]> {
+  let query = supabase.from("offers").select("*").eq("status", "open");
+
+  // Búsqueda por texto en título, empresa y resumen (sin distinguir mayúsculas).
+  // Se quitan los caracteres que tienen significado en el filtro de Supabase.
+  const text = q?.replace(/[,()%*\\]/g, " ").trim();
+  if (text) {
+    query = query.or(`title.ilike.%${text}%,company.ilike.%${text}%,summary.ilike.%${text}%`);
+  }
+  if (location) query = query.eq("location", location);
+  if (modality) query = query.eq("modality", modality);
+
+  const { data, error } = await query.order("created_at", { ascending: false });
   if (error) throw new Error(`No se pudieron cargar las ofertas: ${error.message}`);
   return data;
+}
+
+/** Ubicaciones de las ofertas abiertas, sin repetir y en orden alfabético (para el filtro). */
+export async function listOfferLocations(): Promise<string[]> {
+  const { data, error } = await supabase.from("offers").select("location").eq("status", "open");
+  if (error) throw new Error(`No se pudieron cargar las ubicaciones: ${error.message}`);
+  return [...new Set(data.map((offer) => offer.location))].sort((a, b) => a.localeCompare(b, "es"));
 }
 
 export async function getOffer(id: string): Promise<Offer | null> {
