@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Avatar } from "@/components/ui/Avatar";
 import { getOffer } from "@/lib/data/offers";
+import { getProfile } from "@/lib/data/profiles";
 import { formatDate } from "@/lib/format";
 import { MODALITY_LABELS } from "@/lib/types";
 
@@ -12,6 +14,7 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
   const { id } = await params;
   const offer = await getOffer(id);
   if (!offer) return null;
+  const owner = await getProfile(offer.owner_id);
 
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -52,6 +55,27 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
               <li key={requirement}>{requirement}</li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {owner && (
+        <section
+          aria-labelledby="offer-owner"
+          className="flex flex-col gap-3 border-t border-border pt-6"
+        >
+          <h2 id="offer-owner" className="text-xl font-semibold">
+            Publicada por
+          </h2>
+          <Link
+            href={`/perfiles/${owner.id}`}
+            className="flex items-center gap-3 self-start rounded-lg border border-border p-3 hover:border-primary"
+          >
+            <Avatar src={owner.photo_url} name={owner.name} size={48} />
+            <span className="flex flex-col">
+              <span className="font-semibold">{owner.name}</span>
+              <span className="text-sm text-muted">{owner.headline}</span>
+            </span>
+          </Link>
         </section>
       )}
     </article>
