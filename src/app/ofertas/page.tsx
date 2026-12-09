@@ -19,7 +19,17 @@ export default async function OffersPage({ searchParams }: PageProps<"/ofertas">
     <section className="flex flex-col gap-6">
       <h1 className="text-3xl font-bold">Ofertas</h1>
 
-      <OfferFiltersForm filters={filters} locations={locations} />
+      {/*
+        key: "Limpiar filtros" y atrás/adelante navegan del lado del cliente y React
+        reutiliza el formulario, pero un select no aplica un defaultValue nuevo.
+        Al cambiar la key con los filtros, el formulario se vuelve a crear con los
+        valores de la URL.
+      */}
+      <OfferFiltersForm
+        key={`${filters.q ?? ""}|${filters.location ?? ""}|${filters.modality ?? ""}`}
+        filters={filters}
+        locations={locations}
+      />
 
       {offers.length > 0 && (
         <p role="status" className="text-sm text-muted">
