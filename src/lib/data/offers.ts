@@ -2,7 +2,16 @@ import "server-only";
 import { supabase } from "@/lib/supabase/server";
 import type { Offer } from "@/lib/types";
 
-// Gianpaolo agrega aquí el resto de funciones de ofertas (listOffers, createOffer, etc.).
+/** Ofertas abiertas, las más recientes primero. */
+export async function listOffers(): Promise<Offer[]> {
+  const { data, error } = await supabase
+    .from("offers")
+    .select("*")
+    .eq("status", "open")
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(`No se pudieron cargar las ofertas: ${error.message}`);
+  return data;
+}
 
 export async function getOffer(id: string): Promise<Offer | null> {
   const { data, error } = await supabase.from("offers").select("*").eq("id", id).maybeSingle();
