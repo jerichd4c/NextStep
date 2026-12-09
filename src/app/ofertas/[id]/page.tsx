@@ -3,12 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Alert } from "@/components/ui/Alert";
 import { Avatar } from "@/components/ui/Avatar";
+import { ButtonLink } from "@/components/ui/Button";
 import { getOffer } from "@/lib/data/offers";
 import { getProfile } from "@/lib/data/profiles";
 import { formatDate } from "@/lib/format";
 import { getCurrentUser } from "@/lib/session";
 import { MODALITY_LABELS } from "@/lib/types";
 import { ApplyAction } from "./_components/ApplyAction";
+import { WithdrawOfferButton } from "./_components/WithdrawOfferButton";
 
 export async function generateMetadata({ params }: PageProps<"/ofertas/[id]">): Promise<Metadata> {
   const { id } = await params;
@@ -18,8 +20,9 @@ export async function generateMetadata({ params }: PageProps<"/ofertas/[id]">): 
 
 // SSR por solicitud: getOffer lee de Supabase sin caché, así que el HTML que envía
 // el servidor ya trae el título y la descripción de la oferta (requisito 13).
-export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) {
+export default async function OfferPage({ params, searchParams }: PageProps<"/ofertas/[id]">) {
   const { id } = await params;
+  const { editada, retirada } = await searchParams;
   const offer = await getOffer(id);
   if (!offer) notFound(); // muestra not-found.tsx
   const [owner, user] = await Promise.all([getProfile(offer.owner_id), getCurrentUser()]);
@@ -29,6 +32,14 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
       <Link href="/ofertas" className="text-sm text-primary hover:underline">
         ← Volver a las ofertas
       </Link>
+
+      {editada && user?.id === offer.owner_id && (
+        <Alert variant="success">Los cambios de la oferta se guardaron.</Alert>
+      )}
+
+      {retirada && user?.id === offer.owner_id && offer.status === "withdrawn" && (
+        <Alert variant="success">La oferta se retiró y ya no aparece en el listado.</Alert>
+      )}
 
       <header className="flex flex-col gap-3">
         <h1 className="text-3xl font-bold">{offer.title}</h1>
@@ -50,6 +61,14 @@ export default async function OfferPage({ params }: PageProps<"/ofertas/[id]">) 
           </Alert>
         ) : (
           <ApplyAction offer={offer} user={user} />
+        )}
+        {user?.id === offer.owner_id && offer.status === "open" && (
+          <div className="flex flex-wrap gap-2">
+            <ButtonLink href={`/ofertas/${offer.id}/editar`} variant="secondary">
+              Editar oferta
+            </ButtonLink>
+            <WithdrawOfferButton offerId={offer.id} />
+          </div>
         )}
       </header>
 

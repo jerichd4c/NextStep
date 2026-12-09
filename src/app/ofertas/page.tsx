@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { listOfferLocations, listOffers, type OfferFilters } from "@/lib/data/offers";
+import { getCurrentUser } from "@/lib/session";
 import { MODALITY_LABELS, type Modality } from "@/lib/types";
 import { OfferCard } from "./_components/OfferCard";
+import { MyOffers } from "./_components/MyOffers";
 import { OfferFiltersForm } from "./_components/OfferFiltersForm";
 
 export const metadata: Metadata = { title: "Ofertas" };
@@ -13,11 +15,18 @@ export const metadata: Metadata = { title: "Ofertas" };
 export default async function OffersPage({ searchParams }: PageProps<"/ofertas">) {
   const filters = parseFilters(await searchParams);
   const hasFilters = Boolean(filters.q || filters.location || filters.modality);
-  const [offers, locations] = await Promise.all([listOffers(filters), listOfferLocations()]);
+  const [offers, locations, user] = await Promise.all([
+    listOffers(filters),
+    listOfferLocations(),
+    getCurrentUser(),
+  ]);
 
   return (
     <section className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">Ofertas</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold">Ofertas</h1>
+        <ButtonLink href="/ofertas/nueva">Publicar oferta</ButtonLink>
+      </div>
 
       {/*
         key: "Limpiar filtros" y atrás/adelante navegan del lado del cliente y React
@@ -61,6 +70,8 @@ export default async function OffersPage({ searchParams }: PageProps<"/ofertas">
           ))}
         </ul>
       )}
+
+      {user && <MyOffers userId={user.id} />}
     </section>
   );
 }
