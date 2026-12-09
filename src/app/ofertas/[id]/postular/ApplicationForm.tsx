@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFocusFirstError } from "@/components/ui/useFocusFirstError";
 import { FilePicker } from "@/components/applications/FilePicker";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -10,9 +11,10 @@ import { applyToOffer } from "./actions";
 
 export function ApplicationForm({ offerId }: { offerId: string }) {
   const [state, formAction, pending] = useActionState(applyToOffer, initialFormState);
+  const formRef = useFocusFirstError(state);
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-4">
+    <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-4">
       {state.status === "error" && state.message && <Alert variant="error">{state.message}</Alert>}
 
       <input type="hidden" name="offerId" value={offerId} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFocusFirstError } from "@/components/ui/useFocusFirstError";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/Field";
@@ -21,11 +22,12 @@ const modalityOptions = Object.entries(MODALITY_LABELS).map(([value, label]) => 
 /** Formulario de ofertas: lo usan /ofertas/nueva y /ofertas/[id]/editar. */
 export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: OfferFormProps) {
   const [state, formAction, pending] = useActionState(action, initialFormState);
+  const formRef = useFocusFirstError(state);
   // Si hubo errores se recupera lo que escribió el usuario; si no, los valores iniciales.
   const values = state.values ?? defaults;
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-4">
+    <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-4">
       {state.status === "error" && state.message && <Alert variant="error">{state.message}</Alert>}
 
       {Object.entries(hidden).map(([name, value]) => (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useFocusFirstError } from "@/components/ui/useFocusFirstError";
 import { Alert } from "@/components/ui/Alert";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { TextAreaField, TextField } from "@/components/ui/Field";
@@ -18,6 +19,7 @@ type ProfileEditFormProps = {
 // Formulario completo para editar los datos básicos, experiencia y formación del perfil
 export function ProfileEditForm({ profile }: ProfileEditFormProps) {
   const [state, formAction, pending] = useActionState(updateProfileAction, initialFormState);
+  const formRef = useFocusFirstError(state);
   const values = state.values ?? {
     name: profile.name,
     photo_url: profile.photo_url ?? "",
@@ -32,6 +34,7 @@ export function ProfileEditForm({ profile }: ProfileEditFormProps) {
 
   return (
     <form
+      ref={formRef}
       action={formAction}
       noValidate
       className="flex flex-col gap-6 rounded-lg border border-border bg-white p-6"
