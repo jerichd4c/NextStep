@@ -27,3 +27,15 @@ export function formatFileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+const shortDate = new Intl.DateTimeFormat("es", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** Fecha ISO (created_at) -> "20 nov 2026" (para tarjetas). */
+export function formatShortDate(iso: string): string {
+  return shortDate.format(new Date(iso)).replace(/\./g, "");
+}

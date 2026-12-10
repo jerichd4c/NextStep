@@ -21,7 +21,12 @@ export function LoginForm({ users, next }: LoginFormProps) {
   const formRef = useFocusFirstError(state);
 
   return (
-    <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-4">
+    <form
+      ref={formRef}
+      action={formAction}
+      noValidate
+      className="flex flex-col gap-4 card p-5 sm:p-6"
+    >
       {state.status === "error" && state.message && <Alert variant="error">{state.message}</Alert>}
 
       <input type="hidden" name="next" value={next} />

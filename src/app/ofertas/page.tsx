@@ -24,7 +24,10 @@ export default async function OffersPage({ searchParams }: PageProps<"/ofertas">
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold">Ofertas</h1>
+        <div className="flex flex-col gap-1">
+          <h1 className="text-3xl font-bold">Ofertas</h1>
+          <p className="text-muted">Encuentra tu próximo empleo y postúlate en pocos pasos.</p>
+        </div>
         <ButtonLink href="/ofertas/nueva">Publicar oferta</ButtonLink>
       </div>
 

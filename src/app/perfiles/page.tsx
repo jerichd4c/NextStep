@@ -17,7 +17,10 @@ export default async function ProfilesPage() {
 
   return (
     <section className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">Perfiles</h1>
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-bold">Perfiles</h1>
+        <p className="text-muted">Conoce a las personas de la comunidad y su trayectoria.</p>
+      </div>
 
       {profiles.length === 0 ? (
         <EmptyState
@@ -30,13 +33,25 @@ export default async function ProfilesPage() {
             <li key={profile.id}>
               <Link
                 href={`/perfiles/${profile.id}`}
-                className="flex h-full gap-4 rounded-lg border border-border p-4 hover:border-primary"
+                className="flex h-full card-link gap-4 card p-5"
               >
                 <Avatar src={profile.photo_url} name={profile.name} size={56} />
                 <div className="flex flex-col gap-1">
                   <h2 className="font-semibold">{profile.name}</h2>
                   <p className="text-sm text-muted">{profile.headline}</p>
                   {profile.location && <p className="text-sm text-muted">{profile.location}</p>}
+                  {profile.skills.length > 0 && (
+                    <ul aria-label="Habilidades" className="mt-2 flex flex-wrap gap-1.5">
+                      {profile.skills.slice(0, 4).map((skill) => (
+                        <li
+                          key={skill}
+                          className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-medium text-primary"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </Link>
             </li>
