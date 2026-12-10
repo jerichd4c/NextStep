@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Alert } from "@/components/ui/Alert";
 import { Avatar } from "@/components/ui/Avatar";
 import { ButtonLink } from "@/components/ui/Button";
+import { CompanyBadge } from "@/components/ui/CompanyBadge";
 import { getOffer } from "@/lib/data/offers";
 import { getProfile } from "@/lib/data/profiles";
 import { formatDate } from "@/lib/format";
@@ -41,16 +42,19 @@ export default async function OfferPage({ params, searchParams }: PageProps<"/of
         <Alert variant="success">La oferta se retiró y ya no aparece en el listado.</Alert>
       )}
 
-      <header className="flex flex-col gap-3">
-        <h1 className="text-3xl font-bold">{offer.title}</h1>
-        <p className="text-lg font-medium">{offer.company}</p>
+      <header className="flex flex-col gap-4 card p-6">
+        <div className="flex items-start gap-4">
+          <CompanyBadge company={offer.company} size="lg" />
+          <div className="flex min-w-0 flex-col gap-1">
+            <h1 className="text-2xl font-bold sm:text-3xl">{offer.title}</h1>
+            <p className="text-lg font-medium text-muted">{offer.company}</p>
+          </div>
+        </div>
         <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
-          <span>{offer.location}</span>
-          <span aria-hidden="true">·</span>
-          <span className="rounded-full border border-border px-2 py-0.5">
+          <span className="rounded-full bg-surface px-2.5 py-1 font-medium">{offer.location}</span>
+          <span className="rounded-full bg-primary-soft px-2.5 py-1 font-medium text-primary">
             {MODALITY_LABELS[offer.modality]}
           </span>
-          <span aria-hidden="true">·</span>
           <span>
             Publicada el <time dateTime={offer.created_at}>{formatDate(offer.created_at)}</time>
           </span>
@@ -72,7 +76,7 @@ export default async function OfferPage({ params, searchParams }: PageProps<"/of
         )}
       </header>
 
-      <section aria-labelledby="offer-description" className="flex flex-col gap-2">
+      <section aria-labelledby="offer-description" className="flex flex-col gap-2 card p-6">
         <h2 id="offer-description" className="text-xl font-semibold">
           Descripción
         </h2>
@@ -80,7 +84,7 @@ export default async function OfferPage({ params, searchParams }: PageProps<"/of
       </section>
 
       {offer.requirements.length > 0 && (
-        <section aria-labelledby="offer-requirements" className="flex flex-col gap-2">
+        <section aria-labelledby="offer-requirements" className="flex flex-col gap-2 card p-6">
           <h2 id="offer-requirements" className="text-xl font-semibold">
             Requisitos
           </h2>
@@ -93,16 +97,13 @@ export default async function OfferPage({ params, searchParams }: PageProps<"/of
       )}
 
       {owner && (
-        <section
-          aria-labelledby="offer-owner"
-          className="flex flex-col gap-3 border-t border-border pt-6"
-        >
+        <section aria-labelledby="offer-owner" className="flex flex-col gap-3">
           <h2 id="offer-owner" className="text-xl font-semibold">
             Publicada por
           </h2>
           <Link
             href={`/perfiles/${owner.id}`}
-            className="flex items-center gap-3 self-start rounded-lg border border-border p-3 hover:border-primary"
+            className="flex card-link items-center gap-3 self-start card p-3"
           >
             <Avatar src={owner.photo_url} name={owner.name} size={48} />
             <span className="flex flex-col">

@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
           {children}
         </main>
-        <footer className="border-t border-border py-6 text-center text-sm text-muted">
+        <footer className="border-t border-border-soft bg-white py-6 text-center text-sm text-muted">
           NextStep · Proyecto de Manejo de Frameworks (URU) · Datos de demostración
         </footer>
       </body>

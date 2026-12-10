@@ -33,12 +33,7 @@ export function ProfileEditForm({ profile }: ProfileEditFormProps) {
   const initialEducation = parseProfileList<Education>(values.education, profile.education);
 
   return (
-    <form
-      ref={formRef}
-      action={formAction}
-      noValidate
-      className="flex flex-col gap-6 rounded-lg border border-border bg-white p-6"
-    >
+    <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-6 card p-6">
       {state.status === "error" && state.message && <Alert variant="error">{state.message}</Alert>}
 
       <div className="flex flex-col gap-4">

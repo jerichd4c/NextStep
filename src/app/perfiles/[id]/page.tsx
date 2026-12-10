@@ -34,26 +34,36 @@ export default async function ProfilePage({ params, searchParams }: PageProps<"/
         <Alert variant="success">Los cambios de tu perfil se guardaron.</Alert>
       )}
 
-      <header className="flex flex-col gap-4 rounded-lg border border-border bg-white p-6 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex items-start gap-4">
-          <Avatar src={profile.photo_url} name={profile.name} size={80} />
-          <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-bold sm:text-3xl">{profile.name}</h1>
-            <p className="text-base text-muted">{profile.headline}</p>
-            {profile.location && <p className="text-sm text-muted">{profile.location}</p>}
-          </div>
+      <header className="overflow-hidden card">
+        {/* Franja decorativa de color sobre la que se apoya la foto */}
+        <div aria-hidden="true" className="relative h-24 overflow-hidden bg-primary sm:h-28">
+          <span className="absolute -top-16 -right-10 size-48 rounded-full bg-white/10" />
+          <span className="absolute -bottom-20 left-1/3 size-40 rounded-full bg-white/5" />
         </div>
-        {isOwner && (
-          <ButtonLink href="/perfil/editar" variant="secondary" className="self-start">
-            Editar perfil
-          </ButtonLink>
-        )}
+        <div className="flex flex-col gap-4 px-6 pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
+            <span className="relative -mt-12 inline-flex self-start rounded-full bg-white p-1 shadow-sm">
+              <Avatar src={profile.photo_url} name={profile.name} size={96} />
+            </span>
+            <div className="flex flex-col gap-1">
+              <h1 className="text-2xl font-bold sm:text-3xl">{profile.name}</h1>
+              <p className="text-base text-muted">{profile.headline}</p>
+              {profile.location && <p className="text-sm text-muted">{profile.location}</p>}
+            </div>
+          </div>
+          {isOwner && (
+            <ButtonLink
+              href="/perfil/editar"
+              variant="secondary"
+              className="self-start sm:self-end"
+            >
+              Editar perfil
+            </ButtonLink>
+          )}
+        </div>
       </header>
 
-      <section
-        aria-labelledby="about-heading"
-        className="rounded-lg border border-border bg-white p-6"
-      >
+      <section aria-labelledby="about-heading" className="card p-6">
         <h2 id="about-heading" className="text-lg font-semibold">
           Presentación
         </h2>

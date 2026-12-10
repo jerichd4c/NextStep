@@ -23,7 +23,7 @@ export function OfferFiltersForm({ filters, locations }: OfferFiltersFormProps) 
       action="/ofertas"
       role="search"
       aria-label="Buscar ofertas"
-      className="grid gap-4 rounded-lg border border-border bg-white p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] lg:items-end"
+      className="grid gap-4 card p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto] lg:items-end"
     >
       <TextField
         label="Buscar"
