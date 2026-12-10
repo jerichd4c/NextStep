@@ -20,7 +20,10 @@ export default async function ApplicationsPage({ searchParams }: PageProps<"/pos
 
   return (
     <section className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">Mis postulaciones</h1>
+      <div className="flex flex-col gap-1">
+        <h1 className="text-3xl font-bold">Mis postulaciones</h1>
+        <p className="text-muted">Las ofertas a las que te postulaste y el archivo que enviaste.</p>
+      </div>
 
       {sent && (
         <Alert variant="success" title="Postulación enviada">
@@ -38,7 +41,7 @@ export default async function ApplicationsPage({ searchParams }: PageProps<"/pos
         <ul className="flex flex-col gap-4">
           {applications.map((application) => (
             <li key={application.id}>
-              <article className="flex flex-col gap-3 rounded-lg border border-border bg-white p-4 sm:p-5">
+              <article className="flex flex-col gap-3 card p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <h2 className="text-lg font-semibold">

@@ -16,7 +16,7 @@ export async function MyOffers({ userId }: { userId: string }) {
       <h2 id="my-offers" className="text-xl font-semibold">
         Tus ofertas publicadas
       </h2>
-      <ul className="flex flex-col divide-y divide-border rounded-lg border border-border bg-white">
+      <ul className="flex flex-col divide-y divide-border-soft card">
         {offers.map((offer) => (
           <li key={offer.id} className="flex flex-wrap items-center justify-between gap-2 p-3">
             <div className="flex flex-col">

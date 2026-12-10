@@ -9,10 +9,7 @@ type ProfileSectionsProps = {
 export function ProfileSections({ profile }: ProfileSectionsProps) {
   return (
     <>
-      <section
-        aria-labelledby="experience-heading"
-        className="rounded-lg border border-border bg-white p-6"
-      >
+      <section aria-labelledby="experience-heading" className="card p-6">
         <h2 id="experience-heading" className="text-lg font-semibold">
           Experiencia
         </h2>
@@ -40,10 +37,7 @@ export function ProfileSections({ profile }: ProfileSectionsProps) {
         )}
       </section>
 
-      <section
-        aria-labelledby="education-heading"
-        className="rounded-lg border border-border bg-white p-6"
-      >
+      <section aria-labelledby="education-heading" className="card p-6">
         <h2 id="education-heading" className="text-lg font-semibold">
           Formación
         </h2>
@@ -66,10 +60,7 @@ export function ProfileSections({ profile }: ProfileSectionsProps) {
         )}
       </section>
 
-      <section
-        aria-labelledby="skills-heading"
-        className="rounded-lg border border-border bg-white p-6"
-      >
+      <section aria-labelledby="skills-heading" className="card p-6">
         <h2 id="skills-heading" className="text-lg font-semibold">
           Habilidades
         </h2>

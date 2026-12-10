@@ -27,7 +27,12 @@ export function OfferForm({ action, defaults = {}, hidden = {}, submitLabel }: O
   const values = state.values ?? defaults;
 
   return (
-    <form ref={formRef} action={formAction} noValidate className="flex flex-col gap-4">
+    <form
+      ref={formRef}
+      action={formAction}
+      noValidate
+      className="flex flex-col gap-4 card p-5 sm:p-6"
+    >
       {state.status === "error" && state.message && <Alert variant="error">{state.message}</Alert>}
 
       {Object.entries(hidden).map(([name, value]) => (

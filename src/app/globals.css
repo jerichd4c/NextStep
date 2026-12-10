@@ -6,11 +6,12 @@
  * No uses colores sueltos (bg-blue-600) para que todo se vea igual.
  */
 @theme {
-  --color-background: #ffffff;
+  --color-background: #f6f7fb;
   --color-foreground: #1f2937;
   --color-muted: #4b5563;
-  --color-surface: #f3f4f6;
+  --color-surface: #f1f3f8;
   --color-border: #d1d5db;
+  --color-border-soft: #e5e7eb;
 
   --color-primary: #4338ca;
   --color-primary-hover: #3730a3;
@@ -23,8 +24,54 @@
   --color-success: #15803d;
   --color-success-soft: #f0fdf4;
 
+  /* Acentos para las insignias de empresa (fondo suave + texto oscuro, contraste AA). */
+  --color-accent-teal: #ccfbf1;
+  --color-accent-teal-ink: #115e59;
+  --color-accent-amber: #fef3c7;
+  --color-accent-amber-ink: #92400e;
+  --color-accent-rose: #ffe4e6;
+  --color-accent-rose-ink: #9f1239;
+  --color-accent-sky: #e0f2fe;
+  --color-accent-sky-ink: #075985;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Tarjeta blanca sobre el fondo gris claro: listas, secciones de detalle y formularios. */
+@utility card {
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 0.75rem;
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.04),
+    0 1px 3px rgb(15 23 42 / 0.06);
+}
+
+/* Tarjeta que es un enlace: se eleva un poco al pasar el mouse o al recibir foco. */
+@utility card-link {
+  transition:
+    border-color 150ms,
+    box-shadow 150ms,
+    transform 150ms;
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-primary);
+    box-shadow: 0 8px 24px -12px rgb(67 56 202 / 0.35);
+    transform: translateY(-2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+/* Que la cabecera fija no tape lo que recibe foco al navegar con teclado. */
+html {
+  scroll-padding-top: 5rem;
 }
 
 body {
